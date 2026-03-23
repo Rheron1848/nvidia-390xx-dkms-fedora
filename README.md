@@ -181,7 +181,7 @@ sudo reboot
 
 ## References / 参考资料
 
-- AUR nvidia-390xx-utils: https://aur.archlinux.org/packages/nvidia-390xx-utils
+- AUR nvidia-390xx-utils: https://aur.archlinux.org/packages/nvidia-390xx-utils  (My gratitude to the maintainers and followers of this repository, especially to jonathon.)
 - NVIDIA 390.157 release: https://www.nvidia.com/en-us/drivers/unix/legacy-gpu/
 - ArchWiki NVIDIA: https://wiki.archlinux.org/title/NVIDIA
 - Companion repo: [nvidia-prime-fedora](https://github.com/Rheron1848/nvidia-prime-fedora)
