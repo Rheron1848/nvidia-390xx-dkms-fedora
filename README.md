@@ -20,10 +20,10 @@ using community patches from the AUR `nvidia-390xx-utils` package.
 
 ## Background / 背景
 
-RPMFusion for Fedora 43 only provides the 580.xx driver, which dropped support for Fermi GPUs (GF1xx) since 500.xx.
+RPMFusion for Fedora 43 only provides the 580.xx driver, which dropped support for Fermi GPUs (GF1xx) since 390.xx.
 The community-maintained AUR package `nvidia-390xx-utils` provides 17 cumulative patches to make 390.157 compile on kernel 6.19+.
 
-RPMFusion 在 Fedora 43 上只提供 580.xx 驱动，而 Fermi 架构（GF1xx）从 500.xx 起已不被支持。
+RPMFusion 在 Fedora 43 上只提供 580.xx 驱动，而 Fermi 架构（GF1xx）从 390.xx 起已不被支持。
 社区维护的 AUR 包 `nvidia-390xx-utils` 提供了 17 个累积补丁，使 390.157 能在 kernel 6.19+ 上编译。
 
 **Patch source / 补丁来源**：https://aur.archlinux.org/packages/nvidia-390xx-utils (maintained by jonathon/vnctdj)
