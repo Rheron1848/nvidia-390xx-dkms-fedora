@@ -230,6 +230,8 @@ Fedora 43 使用 kernel **6.19**，DRM/挂起接口已与 390.157 的预期大�
 | `dkms build` fails: wrong location | BUILT_MODULE_LOCATION wrong | Set `BUILT_MODULE_LOCATION[n]="."` |
 | `glxinfo`: unable to open display | No DISPLAY set (e.g. over SSH) | Run `DISPLAY=:0 glxinfo` |
 | Suspend/resume freezes | 390.157 missing procfs suspend interface | See Known Limitations above |
+| Chrome GPU process crashes (SIGABRT) | nvidia Vulkan ICD incompatible with vulkan-loader 1.4.x, causes stack overflow in `_dlerror_run` | `sudo mv /etc/vulkan/icd.d/nvidia_icd.json /etc/vulkan/icd.d/nvidia_icd.json.disabled` — Chrome falls back to llvmpipe software Vulkan, no restart needed |
+| Chrome GPU 进程崩溃（SIGABRT） | nvidia Vulkan ICD（api_version 1.0.65）与 vulkan-loader 1.4.x 不兼容，dlopen 时破坏栈帧 | 禁用 nvidia ICD：`sudo mv /etc/vulkan/icd.d/nvidia_icd.json /etc/vulkan/icd.d/nvidia_icd.json.disabled`，Chrome 回退至 llvmpipe 软件渲染 |
 
 ---
 
