@@ -168,6 +168,58 @@ sudo reboot
 
 ---
 
+## Known Limitations / 已知限制
+
+### Suspend / Resume is NOT supported / 挂起/唤醒不可用
+
+**Confirmed via testing and official NVIDIA documentation.**
+
+**已通过实测和 NVIDIA 官方文档确认。**
+
+The 390.157 legacy driver **does not implement** the `/proc/driver/nvidia/suspend` procfs interface.
+This interface was introduced in driver **435.xx** and is required for reliable S3/s2idle suspend/resume.
+
+390.157 legacy 驱动**未实现** `/proc/driver/nvidia/suspend` procfs 接口。
+该接口从驱动 **435.xx** 起引入，是 S3/s2idle 挂起/唤醒可靠工作的必要条件。
+
+```bash
+# Verify: this file will NOT exist with 390.157
+# 验证：390.157 下该文件不存在
+ls /proc/driver/nvidia/suspend   # → No such file or directory
+```
+
+**What this means / 影响：**
+
+| Feature | 390.157 | 470+ / 515+ |
+|---------|---------|-------------|
+| `/proc/driver/nvidia/suspend` | ❌ Not available | ✅ Available |
+| `NVreg_PreserveVideoMemoryAllocations=1` | ❌ Unsupported | ✅ Supported |
+| `nvidia-suspend.service` | ❌ Not included | ✅ Included |
+| S3 (deep) suspend/resume | ❌ Freezes on wake | ✅ Works |
+| s2idle suspend/resume | ❌ Freezes on wake | ✅ Works |
+
+**Why Linux Mint works but Fedora 43 doesn't / 为何 Mint 正常而 Fedora 43 不行：**
+
+Linux Mint 21.x uses kernel **5.15 LTS** where suspend paths haven't changed enough to expose this bug.
+Fedora 43 uses kernel **6.19** where the DRM/suspend interface has diverged significantly from what 390.157 expects.
+
+Linux Mint 21.x 使用 kernel **5.15 LTS**，挂起路径变化不足以触发此问题。
+Fedora 43 使用 kernel **6.19**，DRM/挂起接口已与 390.157 的预期大幅偏离。
+
+**Workarounds / 临时方案：**
+
+- Stop SDDM before suspend (disruptive, kills graphical session)
+- Use Intel HD output only and disable nvidia entirely
+- Downgrade to an older kernel (6.8 or earlier)
+
+- 挂起前停止 SDDM（会中断图形会话）
+- 仅使用 Intel 核显输出，完全禁用 nvidia
+- 降级到旧内核（6.8 或更早）
+
+> **Reference / 参考：** [NVIDIA Power Management README (435+)](https://download.nvidia.com/XFree86/Linux-x86_64/435.17/README/powermanagement.html)
+
+---
+
 ## Troubleshooting / 常见问题
 
 | Symptom / 症状 | Cause / 原因 | Fix / 修复 |
@@ -176,6 +228,8 @@ sudo reboot
 | `Makefile:19: /Kbuild: No such file` | DKMS injecting KERNELRELEASE | Ensure `'make'` is quoted in dkms.conf |
 | `glxinfo` crashes with stack smash | `.run` replaced libglx.so | `sudo dnf reinstall xorg-x11-server-Xorg` |
 | `dkms build` fails: wrong location | BUILT_MODULE_LOCATION wrong | Set `BUILT_MODULE_LOCATION[n]="."` |
+| `glxinfo`: unable to open display | No DISPLAY set (e.g. over SSH) | Run `DISPLAY=:0 glxinfo` |
+| Suspend/resume freezes | 390.157 missing procfs suspend interface | See Known Limitations above |
 
 ---
 
